@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.RepairMapper">
+
+    <select id="getAllRepairs" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.RepairVO">
+        SELECT mr.* ,rrr.name as residentName, r.name as name, r.id_card as idCard ,r.phone as phone ,mr.status as status FROM maintenance_record mr
+        left join repair_man r on  mr.technician_id = r.id
+        left join  maintenance_request rr on  mr.request_id = rr.request_id
+        left join  resident rrr on  rr.resident_id = rrr.resident_id
+        <where>
+            <if test="name != null">
+                AND  r.name  like concat('%',#{name}, '%')
+            </if>
+
+            <if test="residentName != null">
+                AND  rrr.name  like concat('%',#{residentName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <insert id="addRepair">
+        INSERT INTO maintenance_record(request_id,technician_id, repair_description, cost, completed_at)
+        VALUES(#{requestId},#{technicianId}, #{repairDescription}, #{cost}, #{completedAt})
+    </insert>
+
+    <update id="updateRepair">
+        UPDATE maintenance_record SET
+          repair_description = #{repairDescription},
+          cost = #{cost},
+          completed_at = #{completedAt},
+          status=#{status}
+        WHERE record_id = #{recordId}
+    </update>
+
+    <delete id="deleteRepair">
+        DELETE FROM maintenance_record WHERE record_id = #{recordId}
+    </delete>
+    <delete id="deletePatch">
+        DELETE FROM maintenance_record WHERE record_id IN
+        <foreach item="item" collection="array" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

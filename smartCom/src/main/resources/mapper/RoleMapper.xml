@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.RoleMapper">
+    <insert id="add">
+         insert into role(role_name,remark,page_level) values(#{roleName},#{remark},#{pageLevel})
+    </insert>
+    <update id="update">
+        update role set role_name=#{roleName},remark=#{remark},page_level=#{pageLevel} where role_id=#{roleId}
+    </update>
+    <delete id="delete">
+         delete from role where role_id=#{roleId}
+    </delete>
+    <select id="query" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Role">
+         select * from role
+          <where>
+              <if test="roleName != null">
+                  and role_name like concat('%',#{roleName},'%')
+              </if>
+              <if test="pageLevel != null and pageLevel !=''">
+                  and page_level= #{pageLevel}
+              </if>
+          </where>
+    </select>
+</mapper>

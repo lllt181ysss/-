@@ -1,0 +1,100 @@
+2025-07-15 22:23:33 [main] INFO  c.c.g.w.s.SmartComApplicationTests - Starting SmartComApplicationTests on ZZ with PID 21352 (started by 86199 in E:\25_up\集中实习\Smart-community-management-system\smartCom)
+2025-07-15 22:23:33 [main] INFO  c.c.g.w.s.SmartComApplicationTests - The following profiles are active: dev
+2025-07-15 22:23:36 [main] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
+2025-07-15 22:23:36 [main] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+2025-07-15 22:23:39 [main] INFO  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 07ffb3c6-8062-4f44-8a36-66d18bbdef83
+
+2025-07-15 22:23:39 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@700b9e6b, org.springframework.security.web.context.SecurityContextPersistenceFilter@6af87130, org.springframework.security.web.header.HeaderWriterFilter@2fde9469, org.springframework.security.web.authentication.logout.LogoutFilter@77324a58, com.cdu.guoxinan.www.smartcom.util.JwtAuthenticationFilter@7ac5b4c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@72c4a3aa, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@27e44e9c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@150fc7a7, org.springframework.security.web.session.SessionManagementFilter@6cc48a17, org.springframework.security.web.access.ExceptionTranslationFilter@1e56bc9b, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@76e4212]
+2025-07-15 22:23:39 [main] INFO  s.d.s.w.PropertySourcedRequestMappingHandlerMapping - Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2025-07-15 22:23:40 [main] INFO  o.s.s.c.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
+2025-07-15 22:23:40 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-07-15 22:23:40 [main] INFO  s.d.s.w.p.DocumentationPluginsBootstrapper - Context refreshed
+2025-07-15 22:23:40 [main] INFO  s.d.s.w.p.DocumentationPluginsBootstrapper - Found 1 custom documentation plugin(s)
+2025-07-15 22:23:40 [main] INFO  s.d.s.w.s.ApiListingReferenceScanner - Scanning for api listing references
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_2
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_2
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_2
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteBatchUsingPOST_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: getAllRepairsUsingGET_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_3
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_3
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: getByIdUsingGET_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryUsingGET_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_3
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_4
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_4
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_2
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_4
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_5
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_5
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryUsingGET_2
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_5
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_6
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryAllUsingGET_1
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_7
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_6
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_3
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_6
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_8
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_7
+2025-07-15 22:23:41 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_7
+2025-07-15 22:23:41 [main] INFO  c.c.g.w.s.SmartComApplicationTests - Started SmartComApplicationTests in 8.033 seconds (JVM running for 9.859)
+2025-07-15 22:23:41 [SpringContextShutdownHook] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2025-07-15 22:23:41 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closing ...
+2025-07-15 22:23:41 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+2025-07-15 23:01:05 [main] INFO  c.c.g.w.s.SmartComApplicationTests - Starting SmartComApplicationTests on ZZ with PID 9504 (started by 86199 in E:\25_up\集中实习\Smart-community-management-system\smartCom)
+2025-07-15 23:01:05 [main] INFO  c.c.g.w.s.SmartComApplicationTests - The following profiles are active: dev
+2025-07-15 23:01:09 [main] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
+2025-07-15 23:01:09 [main] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+2025-07-15 23:01:14 [main] INFO  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c995519b-f57b-44ec-a7eb-a1ccb7671f73
+
+2025-07-15 23:01:14 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@aa1bb14, org.springframework.security.web.context.SecurityContextPersistenceFilter@1ecf0ac6, org.springframework.security.web.header.HeaderWriterFilter@6cdee57, org.springframework.security.web.authentication.logout.LogoutFilter@5175d9ad, com.cdu.guoxinan.www.smartcom.util.JwtAuthenticationFilter@7faa0680, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7be94cd6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7f22687e, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4c635edc, org.springframework.security.web.session.SessionManagementFilter@403364e9, org.springframework.security.web.access.ExceptionTranslationFilter@67c6f4d8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@2f8c4fae]
+2025-07-15 23:01:14 [main] INFO  s.d.s.w.PropertySourcedRequestMappingHandlerMapping - Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2025-07-15 23:01:15 [main] INFO  o.s.s.c.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
+2025-07-15 23:01:15 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-07-15 23:01:16 [main] INFO  s.d.s.w.p.DocumentationPluginsBootstrapper - Context refreshed
+2025-07-15 23:01:16 [main] INFO  s.d.s.w.p.DocumentationPluginsBootstrapper - Found 1 custom documentation plugin(s)
+2025-07-15 23:01:16 [main] INFO  s.d.s.w.s.ApiListingReferenceScanner - Scanning for api listing references
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_2
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_2
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_2
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteBatchUsingPOST_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: getAllRepairsUsingGET_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_3
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_3
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: getByIdUsingGET_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryUsingGET_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_3
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_4
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_4
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_2
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_4
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_5
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_5
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryUsingGET_2
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_5
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_6
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryAllUsingGET_1
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_7
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_6
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: queryPageUsingGET_3
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_6
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: addUsingPOST_8
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: deleteUsingPOST_7
+2025-07-15 23:01:17 [main] INFO  s.d.s.w.r.o.CachingOperationNameGenerator - Generating unique operation named: updateUsingPOST_7
+2025-07-15 23:01:17 [main] INFO  c.c.g.w.s.SmartComApplicationTests - Started SmartComApplicationTests in 12.479 seconds (JVM running for 14.928)
+2025-07-15 23:01:18 [SpringContextShutdownHook] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2025-07-15 23:01:18 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closing ...
+2025-07-15 23:01:18 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed

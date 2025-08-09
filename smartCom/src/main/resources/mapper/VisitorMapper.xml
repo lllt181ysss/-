@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.VisitorMapper">
+    <select id="queryPage" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Visitor">
+        select * from visitor
+        <where>
+            <if test="visitorId != null">
+                and visitor_id like concat('%',#{visitorId},'%')
+            </if>
+            <if test="visitorName != null and visitorName != ''">
+                and visitor_name like concat('%',#{visitorName},'%')
+            </if>
+            <if test="state != null">
+                and state = #{state}
+            </if>
+        </where>
+    </select>
+    <insert id="add">
+        insert into visitor(visitor_name,visitor_phone,resident_id,reason,leave_time)
+        values(#{visitorName},#{visitorPhone},#{residentId},#{reason},NULL)
+    </insert>
+    <update id="update">
+        update visitor
+        <set>
+            <if test="visitorName != null and visitorName !=''">
+                visitor_name = #{visitorName},
+            </if>
+            <if test="visitorPhone != null and visitorPhone !=''">
+                visitor_phone = #{visitorPhone},
+            </if>
+            <if test="residentId != null">
+                resident_id = #{residentId},
+            </if>
+            <if test="reason != null and reason !=''">
+                reason = #{reason}
+            </if>
+        </set>
+        where visitor_id = #{visitorId}
+    </update>
+    <delete id="delete">
+        delete from visitor where visitor_id = #{visitorId}
+    </delete>
+    <update id="leave">
+        update visitor
+        set leave_time = CURRENT_TIMESTAMP, state = 2
+        where visitor_id = #{Id} and state = 1
+    </update>
+</mapper>

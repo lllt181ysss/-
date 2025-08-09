@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.EmpStatisticsMapper">
+
+    <select id="feeTypeDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT
+            CASE fee_type WHEN 1 THEN '物业费' WHEN 2 THEN '车位费' WHEN 3 THEN '水费' WHEN 4 THEN '电费' WHEN 5 THEN '燃气费'  ELSE '其他费用' END AS name,
+            SUM(amount) AS value
+        FROM fee
+        WHERE status = 1
+        GROUP BY fee_type;
+    </select>
+    <select id="residentGenderDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT CASE gender WHEN 1 THEN '男' WHEN 2 THEN '女' ELSE '未知' END AS name,
+               COUNT(*) AS value
+        FROM resident
+        GROUP BY gender;
+    </select>
+    <select id="propertyBuildingDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT building_number AS name,
+               COUNT(*) AS value
+        FROM property
+        GROUP BY building_number;
+    </select>
+    <select id="getResidentCount" resultType="java.lang.Long">
+        SELECT count(*) FROM resident
+    </select>
+    <select id="selectCurrentMonthOrderCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM `order`
+        WHERE status IN (2,4)
+          AND DATE_FORMAT(order_time, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
+    </select>
+    <select id="countPaidFeesThisMonth" resultType="int">
+        SELECT COUNT(*) FROM fee
+        WHERE status = 1
+        AND DATE_FORMAT(paid_at, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
+        AND DATE_FORMAT(due_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
+    </select>
+    <select id="countTotalFeesThisMonth" resultType="int">
+        SELECT COUNT(*) FROM fee
+        WHERE DATE_FORMAT(due_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
+    </select>
+    <select id="monthlyFeeTrend" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT
+            DATE_FORMAT(paid_at, '%Y-%m') AS name,
+            SUM(CAST(amount AS UNSIGNED)) AS value
+        FROM fee
+        WHERE status = 1 AND paid_at >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+        GROUP BY DATE_FORMAT(paid_at, '%Y-%m')
+        ORDER BY DATE_FORMAT(paid_at, '%Y-%m');
+    </select>
+    <select id="complaintStatusDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT
+            CASE status WHEN 1 THEN '未处理' WHEN 2 THEN '处理中' WHEN 3 THEN '已完成' END AS name,
+            COUNT(*) AS value
+        FROM complaint
+        GROUP BY status;
+    </select>
+    <select id="parkingStatusDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT
+            CASE parking_spot_status WHEN 1 THEN '空闲' WHEN 2 THEN '占用' END AS name,
+            COUNT(*) AS value
+        FROM parking_spot
+        GROUP BY parking_spot_status;
+    </select>
+    <select id="topProducts" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT p.name AS name,
+               SUM(oi.quantity) AS value
+        FROM order_item oi
+                 JOIN product p ON oi.product_id = p.product_id
+                 JOIN `order` o ON oi.order_id = o.order_id
+        WHERE o.status = 4
+        GROUP BY p.product_id, p.name
+        ORDER BY value DESC
+            LIMIT 5;
+
+    </select>
+    <select id="healthServicesDistribution" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT
+            CASE service_type WHEN 1 THEN '理疗' WHEN 2 THEN '咨询' ELSE '其他' END AS name,
+            COUNT(*) AS value
+        FROM health_service_appointment
+        GROUP BY service_type;
+    </select>
+    <select id="maintenanceTrend" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.StatisticsVo">
+        SELECT DATE_FORMAT(created_at, '%Y-%m') AS name, COUNT(*) AS value FROM
+            maintenance_request GROUP BY name ORDER BY name;
+    </select>
+    <select id="getFeeByName" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.FeeVO">
+        SELECT
+            res.name,
+            fee.fee_id,
+            fee.fee_type,
+            fee.amount,
+            fee.due_date,
+            fee.status,
+            fee.paid_at,
+            fee.payment_method,
+            fee.create_time
+        FROM fee
+                 JOIN resident res ON fee.resident_id = res.resident_id
+        WHERE res.name = #{name};
+    </select>
+    <select id="getResidentId" resultType="java.lang.Long">
+         SELECT resident_id FROM resident WHERE user_id = #{user_id};
+    </select>
+</mapper>

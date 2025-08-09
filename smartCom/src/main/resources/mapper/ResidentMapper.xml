@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.ResidentMapper">
+    <select id="queryPage"  resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Resident">
+        select * from resident
+        <where>
+            <if test="residentId != null">
+                And resident_id like concat('%',#{residentId},'%')
+            </if>
+            <if test="name != null and name != ''">
+                And name like concat('%',#{name},'%')
+            </if>
+        </where>
+    </select>
+
+    <insert id="add">
+        insert into resident(name,phone_number,face_image_url,id_card,gender)
+        values(#{name},#{phoneNumber},#{faceImageUrl},#{idCard},#{gender})
+    </insert>
+    <update id="update">
+        update resident
+        <set>
+            <if test="name != null and name != ''">
+                    name = #{name},
+            </if>
+            <if test="phoneNumber != null and phoneNumber != ''">
+                    phone_number = #{phoneNumber},
+            </if>
+            <if test="faceImageUrl != null and faceImageUrl != ''">
+                    face_image_url = #{faceImageUrl},
+            </if>
+            <if test="idCard != null and idCard != ''">
+                    id_card = #{idCard},
+            </if>
+            <if test="gender != null and gender != ''">
+                    gender = #{gender},
+            </if>
+        </set>
+        where resident_id = #{residentId}
+    </update>
+    <update id="setUserId">
+        update resident set user_id = #{userId} where resident_id = #{residentId}
+    </update>
+
+    <delete id="delete">
+            delete from resident where resident_id = #{residentId}
+    </delete>
+
+    <!-- 根据用户ID查询居民信息 -->
+    <select id="selectByUserId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Resident">
+        SELECT * FROM resident WHERE user_id = #{userId}
+    </select>
+    <select id="findByUsername" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Resident">
+        SELECT * FROM resident WHERE name = #{name}
+    </select>
+    <select id="findByUserId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Resident">
+        SELECT  resident_id   FROM resident WHERE user_id = #{userId}
+    </select>
+</mapper>

@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    active: dev
+  mail:
+    host: smtp.qq.com
+    username: 703www@qq.com
+    password: ghetqwwww
+    properties:
+        mail:
+            smtp:
+                auth: true
+                ssl:
+                    enable: true
+                    require: true
+            debug: true

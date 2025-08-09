@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.PageMapper">
+    <insert id="add">
+        insert into page(page_title,page_class,page_child,page_icon,page_level,page_class_icon,page_path) values(#{pageTitle},#{pageClass},#{pageChild},#{pageIcon},#{pageLevel},#{pageClassIcon},#{pagePath})
+    </insert>
+    <update id="update">
+        update page set page_title=#{pageTitle},page_class=#{pageClass},page_child=#{pageChild},page_icon=#{pageIcon},page_level=#{pageLevel},page_class_icon=#{pageClassIcon},page_path=#{pagePath} where page_id=#{pageId}
+    </update>
+    <delete id="delete">
+        delete from page where page_id=#{pageId}
+    </delete>
+    <select id="query" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Page">
+        select * from page
+        <where>
+            <if test="pageTitle != null">
+                and page_title like '%${pageTitle}%'
+            </if>
+            <if test="pageClass != null">
+                and page_class like '%${pageClass}%'
+            </if>
+            <if test="pagePath != null">
+                and page_path like '%${pagePath}%'
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.MedicalServiceConfigMapper">
+    <resultMap id="MedicalServiceConfigResultMap" type="com.cdu.guoxinan.www.smartcom.domian.pojo.MedicalServiceConfig">
+        <id property="serviceType" column="service_type" />
+        <result property="serviceName" column="service_name" />
+        <result property="serviceDescription" column="service_description" />
+        <result property="duration" column="duration" />
+        <result property="price" column="price" />
+        <result property="location" column="location" />
+        <result property="status" column="status" />
+    </resultMap>
+    <select id="findAll" resultMap="MedicalServiceConfigResultMap">
+        SELECT * FROM medical_service_config WHERE status = 1
+    </select>
+    <select id="findById" resultMap="MedicalServiceConfigResultMap">
+        SELECT * FROM medical_service_config WHERE service_type = #{serviceType}
+    </select>
+    <insert id="insert" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.MedicalServiceConfig">
+        INSERT INTO medical_service_config (service_type, service_name, service_description, duration, price, location, status)
+        VALUES (#{serviceType}, #{serviceName}, #{serviceDescription}, #{duration}, #{price}, #{location}, 1)
+    </insert>
+    <update id="update" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.MedicalServiceConfig">
+        UPDATE medical_service_config
+        SET service_name = #{serviceName},
+            service_description = #{serviceDescription},
+            duration = #{duration},
+            price = #{price},
+            location = #{location}
+        WHERE service_type = #{serviceType}
+    </update>
+    <delete id="delete" parameterType="int">
+        DELETE FROM medical_service_config WHERE service_type = #{serviceType}
+    </delete>
+</mapper> 

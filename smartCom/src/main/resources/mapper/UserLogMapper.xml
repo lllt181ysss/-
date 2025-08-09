@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.UserLogMapper">
+    <!-- 访问量、成功次数、失败次数 -->
+    <select id="queryLogStats" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.LogStatsVO">
+        SELECT COUNT(*)                                AS total,
+               SUM(IF(result LIKE '%成功%', 1, 0))     AS success,
+               SUM(IF(result NOT LIKE '%成功%', 1, 0)) AS fail
+        FROM user_log
+    </select>
+
+    <!-- 日志表格，带用户名和角色 -->
+    <select id="queryRecentLogTable" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.UserLogVO">
+        SELECT
+            l.log_id as logId,
+            u.username as username,
+            r.role_name as roleName,
+            l.action as  action,
+            l.timestamp as  timestamp,
+            l.result as  result,
+            l.information as information
+        FROM user_log l
+        LEFT JOIN user u ON l.user_id = u.user_id
+        LEFT JOIN role r ON u.role_id = r.role_id
+        WHERE l.timestamp >= #{startTime} AND l.timestamp &lt;= #{endTime}
+        ORDER BY l.timestamp DESC
+    </select>
+</mapper>

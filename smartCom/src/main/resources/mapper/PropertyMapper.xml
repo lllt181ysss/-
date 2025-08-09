@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.PropertyMapper">
+    <select id="queryPage" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.PropertyVO">
+        select p.*,
+        r.name as residentName,
+        rc.room_type
+        from property p
+        left join resident r on p.resident_id = r.resident_id
+        left join room_config rc on p.room_config_id = rc.room_config_id
+        <where>
+            <if test="propertyId != null">
+                and p.property_id like concat('%', #{propertyId},'%')
+            </if>
+            <if test="buildingNumber != null and buildingNumber != ''">
+                and p.building_number like concat('%', #{buildingNumber},'%')
+            </if>
+            <if test="unitNumber != null and unitNumber != ''">
+                    and p.unit_number like concat('%', #{unitNumber},'%')
+            </if>
+            <if test="floorNumber != null">
+                    and p.floor_number = #{floorNumber}
+            </if>
+            <if test="roomNumber != null and roomNumber != ''">
+                    and p.room_number like concat('%', #{roomNumber},'%')
+            </if>
+            <if test="name !=null">
+                    and r.name like concat('%', #{name},'%')
+            </if>
+            <if test="residentId !=null">
+                and p.resident_id like concat('%', #{residentId},'%')
+            </if>
+            <if test="roomConfigId !=null">
+                and p.room_config_id = #{roomConfigId}
+            </if>
+        </where>
+    </select>
+
+    <insert id="add">
+        insert into property(building_number,unit_number,floor_number,room_number,area,resident_id,room_config_id)
+        values(#{buildingNumber},#{unitNumber},#{floorNumber},#{roomNumber},#{area},#{residentId},#{roomConfigId})
+    </insert>
+
+    <update id="update">
+        update property
+        <set>
+            <if test="buildingNumber != null">
+                    building_number = #{buildingNumber},
+            </if>
+            <if test="unitNumber != null">
+                    unit_number = #{unitNumber},
+            </if>
+            <if test="floorNumber != null">
+                    floor_number = #{floorNumber},
+            </if>
+            <if test="roomNumber != null">
+                    room_number = #{roomNumber},
+            </if>
+            <if test="area != null">
+                    area = #{area},
+            </if>
+            <if test="residentId != null">
+                    resident_id = #{residentId},
+            </if>
+            <if test="roomConfigId != null">
+                    room_config_id = #{roomConfigId},
+            </if>
+        </set>
+        where property_id = #{propertyId}
+    </update>
+
+    <delete id="delete">
+            delete from property where property_id = #{id}
+    </delete>
+
+    <!-- 根据用户ID查询该用户拥有的所有房产信息 -->
+    <select id="selectPropertiesByUserId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Property">
+        <!-- 查询逻辑：通过用户ID找到对应的居民信息，再通过居民ID找到房产信息 -->
+        SELECT p.* FROM property p
+        INNER JOIN resident r ON p.resident_id = r.resident_id
+        WHERE r.user_id = #{userId}
+    </select>
+</mapper>

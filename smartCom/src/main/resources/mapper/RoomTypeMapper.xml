@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.RoomTypeMapper">
+    <select id="queryAll" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+        SELECT room_config_id AS id, room_type AS value
+        FROM room_config
+    </select>
+
+</mapper>

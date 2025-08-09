@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.RepairManMapper">
+    
+    <!-- 查询维修人员列表 -->
+    <select id="query" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.RepairMan">
+        select id, name, phone, id_card as idCard from repair_man
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and phone like concat('%', #{phone}, '%')
+            </if>
+            <if test="idCard != null and idCard != ''">
+                and id_card like concat('%', #{idCard}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+    
+    <!-- 添加维修人员 -->
+    <insert id="add" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.RepairMan">
+        insert into repair_man(name, phone, id_card) 
+        values(#{name}, #{phone}, #{idCard})
+    </insert>
+    
+    <!-- 更新维修人员信息 -->
+    <update id="update" parameterType="com.cdu.guoxinan.www.smartcom.domian.dto.UpdateRepairManDTO">
+        update repair_man 
+        set name = #{name}, phone = #{phone}, id_card = #{idCard}
+        where id = #{id}
+    </update>
+    
+    <!-- 删除维修人员 -->
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete from repair_man where id = #{id}
+    </delete>
+    
+    <!-- 根据ID查询维修人员 -->
+    <select id="getById" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.RepairMan">
+        select id, name, phone, id_card as idCard from repair_man where id = #{id}
+    </select>
+    <select id="getRepairManOptions" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+        select id , name as value from  repair_man
+    </select>
+
+</mapper>

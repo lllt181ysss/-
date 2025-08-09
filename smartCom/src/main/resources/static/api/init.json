@@ -1,0 +1,80 @@
+{
+  "homeInfo": {
+    "title": "首页仪表盘",
+    "href": "page/dashboard.html"
+  },
+  "logoInfo": {
+    "title": "智慧小区管理系统",
+    "image": "images/logo.png",
+    "href": ""
+  },
+  "menuInfo": [
+    {
+      "title": "基础管理",
+      "icon": "fa fa-cubes",
+      "child": [
+        { "title": "房产管理", "href": "page/property.html", "icon": "fa fa-building" },
+        { "title": "居民管理", "href": "page/resident.html", "icon": "fa fa-users" },
+        { "title": "访客登记", "href": "page/visitor.html", "icon": "fa fa-address-card" },
+        { "title": "车辆管理", "href": "page/car.html", "icon": "fa fa-car" }
+      ]
+    },
+    {
+      "title": "物业服务",
+      "icon": "fa fa-server",
+      "child": [
+        { "title": "收费管理", "href": "page/charge.html", "icon": "fa fa-money" },
+        { "title": "维修申请处理", "href": "page/repair_request.html", "icon": "fa fa-cogs" },
+        { "title": "维修记录管理", "href": "page/repair.html", "icon": "fa fa-wrench" },
+        { "title": "投诉管理", "href": "page/complaint.html", "icon": "fa fa-commenting" },
+        { "title": "维修上报", "href": "page/repair_apply.html", "icon": "fa fa-commenting" }
+      ]
+    },
+    {
+      "title": "智能安防",
+      "icon": "fa fa-shield",
+      "child": [
+        { "title": "门口管理", "href": "page/door.html", "icon": "fa fa-unlock-alt" },
+        { "title": "视频监控", "href": "page/video.html", "icon": "fa fa-video-camera" },
+        { "title": "紧急报警", "href": "page/alarm.html", "icon": "fa fa-bell" }
+      ]
+    },
+    {
+      "title": "便民服务",
+      "icon": "fa fa-handshake-o",
+      "child": [
+        { "title": "医疗服务预约", "href": "page/medical.html", "icon": "fa fa-medkit" },
+        { "title": "超市外卖", "href": "page/market.html", "icon": "fa fa-shopping-cart" },
+        { "title": "我的订单", "href": "page/order.html", "icon": "fa fa-list-alt" },
+        { "title": "空气质量监测", "href": "page/air.html", "icon": "fa fa-leaf" }
+      ]
+    },
+    {
+      "title": "数据分析",
+      "icon": "fa fa-bar-chart",
+      "child": [
+        { "title": "大数据统计", "href": "page/statistics.html", "icon": "fa fa-pie-chart" },
+        { "title": "平台统一化", "href": "page/platform.html", "icon": "fa fa-cogs" }
+      ]
+    },
+    {
+      "title": "系统管理",
+      "icon": "fa fa-cog",
+      "child": [
+        { "title": "用户管理", "href": "page/user.html", "icon": "fa fa-user" },
+        { "title": "权限管理", "href": "page/role.html", "icon": "fa fa-lock" },
+        { "title": "页面管理", "href": "page/page.html", "icon": "fa fa-cog" }
+      ]
+    },
+    {
+      "title": "智能交互",
+      "icon": "fa fa-microphone",
+      "child": [
+        { "title": "AI语音管家", "href": "page/ai.html", "icon": "fa fa-commenting-o" },
+        { "title": "智能工单", "href": "page/workorder.html", "icon": "fa fa-file-text-o" },
+        { "title": "知识库问答", "href": "page/qa.html", "icon": "fa fa-question-circle" },
+        { "title": "舆情分析", "href": "page/opinion.html", "icon": "fa fa-line-chart" }
+      ]
+    }
+  ]
+}

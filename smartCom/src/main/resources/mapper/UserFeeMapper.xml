@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.UserFeeMapper">
+    
+    <!-- 查询用户费用列表 -->
+    <select id="queryUserFees" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Fee">
+        SELECT f.*
+        FROM fee f
+        INNER JOIN resident r ON f.resident_id = r.resident_id
+        WHERE r.user_id = #{userId}
+        <if test="feeType != null">
+            AND f.fee_type = #{feeType}
+        </if>
+        <if test="status != null">
+            AND f.status = #{status}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND f.due_date >= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND f.due_date &lt;= #{endDate}
+        </if>
+        ORDER BY f.due_date DESC, f.create_time DESC
+    </select>
+    
+    <!-- 获取用户费用统计 -->
+    <select id="getUserFeeStatistics" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.FeeStatisticsVO">
+        SELECT 
+            COALESCE(SUM(f.amount), 0) as totalAmount,
+            COALESCE(SUM(CASE WHEN f.status = 1 THEN f.amount ELSE 0 END), 0) as paidAmount,
+            COALESCE(SUM(CASE WHEN f.status = 2 THEN f.amount ELSE 0 END), 0) as unpaidAmount,
+            COALESCE(SUM(CASE WHEN f.status = 2 AND f.due_date &lt; CURDATE() THEN f.amount ELSE 0 END), 0) as overdueAmount,
+            COUNT(*) as totalCount,
+            COUNT(CASE WHEN f.status = 1 THEN 1 END) as paidCount,
+            COUNT(CASE WHEN f.status = 2 THEN 1 END) as unpaidCount,
+            COUNT(CASE WHEN f.status = 2 AND f.due_date &lt; CURDATE() THEN 1 END) as overdueCount
+        FROM fee f
+        INNER JOIN resident r ON f.resident_id = r.resident_id
+        WHERE r.user_id = #{userId}
+    </select>
+    
+    <!-- 更新费用状态为已缴 -->
+    <update id="updateFeeAsPaid">
+        UPDATE fee 
+        SET status = 1, 
+            payment_method = #{paymentMethod}, 
+            paid_at = NOW()
+        WHERE fee_id = #{feeId}
+    </update>
+    
+    <!-- 根据费用ID查询费用详情 -->
+    <select id="getFeeById" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Fee">
+        SELECT * FROM fee WHERE fee_id = #{feeId}
+    </select>
+    
+    <!-- 根据用户ID查询居民信息 -->
+    <select id="getResidentIdByUserId" resultType="java.lang.Long">
+        SELECT resident_id FROM resident WHERE user_id = #{userId}
+    </select>
+    
+</mapper> 

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.RepairApplyMapper">
+    <insert id="addRepairApply">
+        insert into maintenance_request(
+         description,resident_id,priority,status)
+        values(#{description},#{residentId},#{priority},#{status})
+    </insert>
+    <update id="updateRepairApply">
+        update maintenance_request
+        <set>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="priority != null">
+                priority = #{priority},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where request_id = #{requestId}
+    </update>
+    <delete id="deleteRepairApply">
+        delete from maintenance_request where request_id = #{requestId}
+    </delete>
+    <delete id="deleteBatch">
+        delete from maintenance_request where request_id in
+        <foreach item="item" collection="array" separator="," close=")" open="(" index="index">
+            #{item}
+        </foreach>
+
+    </delete>
+
+    <select id="getAllRepairs" parameterType="com.cdu.guoxinan.www.smartcom.domian.dto.RepairApplyDTO" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.RepairApplyVO">
+        SELECT
+        mr.request_id,
+        mr.resident_id,
+        mr.priority,
+        mr.status,
+        mr.description,
+        mr.created_at,
+        r.name AS name
+        FROM maintenance_request mr
+        LEFT JOIN resident r ON mr.resident_id = r.resident_id
+        <where>
+
+            <if test="name != null and name != ''">
+                AND r.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+        </where>
+
+    </select>
+
+    <select id="getPriorityOptions" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+        SELECT 1 AS id, '低' AS value
+        UNION ALL
+        SELECT 2 AS id, '中' AS value
+        UNION ALL
+        SELECT 3 AS id, '高' AS value
+    </select>
+
+    <select id="getStatusOptions" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+        SELECT 0 AS id, '待处理' AS value
+        UNION ALL
+        SELECT 1 AS id, '已处理' AS value
+    </select>
+</mapper>

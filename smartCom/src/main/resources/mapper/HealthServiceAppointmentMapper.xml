@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.HealthServiceAppointmentMapper">
+    <insert id="insert" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.HealthServiceAppointment">
+        INSERT INTO health_service_appointment
+        (resident_id, service_type, doctor_name, phone, appointment_date, time_slot, status, remark, created_at)
+        VALUES
+        (#{residentId}, #{serviceType}, #{doctorName}, #{phone}, #{appointmentDate}, #{timeSlot}, 1, #{remark}, NOW())
+    </insert>
+    <select id="selectPage" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.HealthServiceAppointment">
+        SELECT a.*, s.location, s.duration, s.price
+        FROM health_service_appointment a
+        LEFT JOIN medical_service_config s ON a.service_type = s.service_type
+        ORDER BY a.created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM health_service_appointment
+    </select>
+    <select id="selectPageByResidentId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.HealthServiceAppointment">
+        SELECT a.*, s.location, s.duration, s.price
+        FROM health_service_appointment a
+        LEFT JOIN medical_service_config s ON a.service_type = s.service_type
+        <where>
+            a.resident_id = #{residentId}
+            <if test="serviceType != null and serviceType != ''">
+                AND a.service_type = #{serviceType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="appointmentDate != null and appointmentDate != ''">
+                AND DATE_FORMAT(a.appointment_date, '%Y-%m-%d') = #{appointmentDate}
+            </if>
+        </where>
+        ORDER BY a.created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    <select id="countAllByResidentId" resultType="int">
+        SELECT COUNT(*) FROM health_service_appointment a
+        <where>
+            a.resident_id = #{residentId}
+            <if test="serviceType != null and serviceType != ''">
+                AND a.service_type = #{serviceType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="appointmentDate != null and appointmentDate != ''">
+                AND DATE_FORMAT(a.appointment_date, '%Y-%m-%d') = #{appointmentDate}
+            </if>
+        </where>
+    </select>
+    <select id="selectPageByCondition" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.HealthServiceAppointment">
+        SELECT a.*, s.location, s.duration, s.price
+        FROM health_service_appointment a
+        LEFT JOIN medical_service_config s ON a.service_type = s.service_type
+        <where>
+            <if test="serviceType != null and serviceType != ''">
+                AND a.service_type = #{serviceType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="appointmentDate != null and appointmentDate != ''">
+                AND DATE_FORMAT(a.appointment_date, '%Y-%m-%d') = #{appointmentDate}
+            </if>
+        </where>
+        ORDER BY a.created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    <select id="countAllByCondition" resultType="int">
+        SELECT COUNT(*) FROM health_service_appointment a
+        <where>
+            <if test="serviceType != null and serviceType != ''">
+                AND a.service_type = #{serviceType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="appointmentDate != null and appointmentDate != ''">
+                AND DATE_FORMAT(a.appointment_date, '%Y-%m-%d') = #{appointmentDate}
+            </if>
+        </where>
+    </select>
+    <update id="updateStatus">
+        UPDATE health_service_appointment
+        SET status = #{status}
+        WHERE appointment_id = #{appointmentId}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM health_service_appointment WHERE appointment_id = #{appointmentId}
+    </delete>
+</mapper> 

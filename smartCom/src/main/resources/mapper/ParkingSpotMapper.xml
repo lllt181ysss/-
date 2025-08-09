@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.ParkingSpotMapper">
+    <select id="queryPage" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.ParkingSpotVO">
+        SELECT * FROM parking_spot
+        <where>
+            <if test="parkingSpotId != null">
+                AND parking_spot_id = #{parkingSpotId}
+            </if>
+            <if test="parkingSpotLocation != null and parkingSpotLocation != ''">
+                AND parking_spot_location LIKE CONCAT('%', #{parkingSpotLocation}, '%')
+            </if>
+            <if test="parkingSpotStatus != null">
+                AND parking_spot_status = #{parkingSpotStatus}
+            </if>
+        </where>
+    </select>
+
+    <insert id="add">
+        INSERT INTO parking_spot(parking_spot_location, parking_spot_status)
+        VALUES(#{parkingSpotLocation}, #{parkingSpotStatus})
+    </insert>
+
+    <update id="update">
+        UPDATE parking_spot
+        <set>
+            <if test="parkingSpotLocation != null">
+                parking_spot_location = #{parkingSpotLocation},
+            </if>
+            <if test="parkingSpotStatus != null">
+                parking_spot_status = #{parkingSpotStatus},
+            </if>
+        </set>
+        WHERE parking_spot_id = #{parkingSpotId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM parking_spot WHERE parking_spot_id = #{id}
+    </delete>
+
+    <update id="releaseParkingSpotById">
+        UPDATE vehicle
+        SET parking_spot_id = NULL
+        WHERE parking_spot_id = #{parkingSpotId}
+    </update>
+</mapper>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.UserMapper">
+    <insert id="register">
+        insert into user(username,password,mobile,email) values(#{username},#{password},#{mobile},#{email})
+    </insert>
+    <insert id="add">
+        insert into user(username,password,mobile,email,avatar,role_id,status,real_name) values(#{username},#{password},#{mobile},#{email},#{avatar},#{roleId},#{status},#{realName})
+    </insert>
+    <update id="updata">
+        update user set username=#{username},mobile=#{mobile},email=#{email},avatar= #{avatar},role_id=#{roleId},status=#{status} where user_id=#{userId}
+    </update>
+    <update id="updateUser" parameterType="com.cdu.guoxinan.www.smartcom.domian.dto.UserProfileDTO">
+        UPDATE user
+        SET
+            mobile = #{mobile},
+            email = #{email}
+        WHERE user_id = #{userId}
+    </update>
+    <update id="updateResident" parameterType="com.cdu.guoxinan.www.smartcom.domian.dto.UserProfileDTO">
+        UPDATE resident
+        SET
+            name = #{realName},
+            gender = #{gender},
+            id_card = #{idCard},
+            face_image_url=#{faceImageUrl}
+        WHERE user_id = #{userId}
+    </update>
+    <select id="login" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.User">
+        select * from user where username=#{username} and password=#{password}
+    </select>
+    <select id="query" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.User">
+        select * from user
+        <where>
+            <if test="username != null">
+                and username like concat('%',#{username},'%')
+            </if>
+            <if test="mobile != null">
+                and mobile like concat('%',#{mobile},'%')
+            </if>
+            <if test="email != null">
+                and email like concat('%',#{email},'%')
+            </if>
+            <if test="realName != null">
+                and real_name like concat('%',#{realName},'%')
+            </if>
+            <if test="status != null">
+                and status=#{status}
+            </if>
+            <if test="roleId != null">
+                and role_id= #{roleId}
+            </if>
+        </where>
+    </select>
+    <update id="changePassword">
+        UPDATE user
+        SET password = #{newPassword}
+        WHERE username = #{username} AND password = #{oldPassword}
+    </update>
+    <update id="resetPassword">
+        update user set password=#{password} where email=#{email}
+    </update>
+    <update id="updateUserRole">
+         update user set role_id=#{Id} where role_id=#{roleId}
+    </update>
+    <select id="queryByeMail" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.User">
+        select * from user where email=#{email}
+    </select>
+    <select id="getLevel" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Page">
+        SELECT p.*
+        FROM `user` u
+                 INNER JOIN role r ON r.role_id = u.role_id
+                 INNER JOIN page p ON p.page_level &lt;= r.page_level
+        WHERE u.user_id =#{userId};
+    </select>
+    <select id="getRole" resultType="java.lang.String">
+        SELECT s.security_name AS role
+        FROM `user` u
+                 INNER JOIN role r ON r.role_id = u.role_id
+                 INNER JOIN `security` s ON s.security_id = r.page_level
+        WHERE u.user_id =#{userId};
+    </select>
+    <select id="findByUsername" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.User">
+        select * from user where username = #{username}
+    </select>
+    <select id="getUserProfileById" resultType="com.cdu.guoxinan.www.smartcom.domian.dto.UserProfileDTO">
+        SELECT
+            u.username,
+            u.mobile,
+            u.email,
+            r.name AS real_name,
+            r.gender,
+            r.id_card,
+            r.face_image_url
+        FROM user u
+                 LEFT JOIN resident r ON u.user_id = r.user_id
+        WHERE u.user_id = #{loginUserId}
+    </select>
+    <select id="getUserId" resultType="java.lang.Integer">
+        select user_id from user where username = #{username}
+    </select>
+</mapper>

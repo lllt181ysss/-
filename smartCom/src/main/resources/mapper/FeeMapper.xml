@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- mapper标签要指定namespace属性，不然会报错，可看做包名-->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.FeeMapper">
+    <insert id="addResidentFee">
+        insert into fee(fee_type,amount,due_date,resident_id,status,payment_method)
+        values(#{feeType},#{amount},#{dueDate},#{residentId},#{status},#{paymentMethod})
+    </insert>
+
+    <select id="getAllFees" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.FeeVO">
+        select  fee_id ,fee_type ,amount ,due_date ,
+                f.resident_id,
+                r.name ,status ,paid_at ,payment_method ,create_time
+
+        from fee f
+                 left join  resident r on  f.resident_id = r.resident_id
+        <where >
+
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="feeType != null">
+                and fee_type = #{feeType}
+            </if>
+            <if test="name != null">
+                and r.name like concat('%',#{name},'%')
+            </if>
+            and
+                 f.del = 0
+        </where>
+
+    </select>
+    <select id="getFeeTypes" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+        select DISTINCT fee_type as id,  fee_type as value from fee ;
+    </select>
+    <select id="getFeeStatus" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.SelectOption">
+select DISTINCT status as id,  status as value from fee ;
+    </select>
+    <select id="getById" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.FeeVO">
+        select  fee_id ,fee_type ,amount ,due_date ,
+                f.resident_id,
+                r.name ,status ,paid_at ,payment_method ,create_time
+
+        from fee f
+                 left join  resident r on  f.resident_id = r.resident_id
+        where f.resident_id = #{residentId}
+    </select>
+
+    <update id="deleteResidentFees">
+        update fee set del = 1 where fee_id in
+        <foreach item="item" collection="array" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </update>
+    <update id="deleteResidentFee">
+        update fee set del = 1 where fee_id = #{feeId}
+    </update>
+    <update id="updateResidentFee">
+        update fee set fee_type = #{feeType},amount = #{amount},due_date = #{dueDate},
+                status = #{status}
+        where fee_id = #{feeId}
+    </update>
+</mapper>

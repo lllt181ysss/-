@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>车辆信息管理 - 智慧小区管理系统</title>
+    <link rel="stylesheet" href="../lib/layui-v2.6.3/css/layui.css">
+    <script src="../lib/jquery-3.4.1/jquery-3.4.1.min.js"></script>
+    <style>
+        body { padding: 24px; background: #f5f7fa; }
+        .toolbar { margin-bottom: 16px; }
+        .layui-table th, .layui-table td { text-align: center; }
+        .layui-table-cell {
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layui-card">
+    <div class="layui-card-header" style="font-size:1.2em;font-weight:bold;">车辆信息管理</div>
+    <div class="layui-card-body">
+
+        <!-- 搜索表单 -->
+        <form class="layui-form toolbar" id="searchForm">
+            <div class="layui-inline">
+                <input type="text" name="vehicleId" placeholder="车辆ID" class="layui-input">
+            </div>
+            <div class="layui-inline">
+                <input type="text" name="name" placeholder="车主姓名" class="layui-input">
+            </div>
+            <div class="layui-inline">
+                <input type="text" name="parkingSpotLocation" placeholder="停车位位置" class="layui-input">
+            </div>
+            <div class="layui-inline">
+                <select name="hasParkingSpot">
+                    <option value="">所有状态</option>
+                    <option value="1">有车位</option>
+                    <option value="0">无车位</option>
+                </select>
+            </div>
+            <button class="layui-btn layui-btn-normal" lay-submit lay-filter="search"><i class="layui-icon layui-icon-search"></i> 查询</button>
+            <button class="layui-btn layui-btn-primary" type="reset"><i class="layui-icon layui-icon-refresh"></i> 重置</button>
+        </form>
+
+        <!-- 工具栏 -->
+        <script type="text/html" id="toolbarDemo">
+            <div class="layui-btn-container">
+                <button class="layui-btn layui-btn-normal layui-btn-sm data-add-btn" lay-event="add">添加车辆</button>
+            </div>
+        </script>
+
+        <!-- 数据表格 -->
+        <table class="layui-table" id="visitorTable" lay-filter="visitorTableFilter"></table>
+
+        <!-- 操作栏模板 -->
+        <script type="text/html" id="tableBar">
+            {{# if(d.parkingSpotId == null || d.parkingSpotId === '') { }}
+            <a class="layui-btn layui-btn-primary layui-btn-xs" lay-event="assignParking">分配车位</a><br>
+            {{# } }}
+            {{# if(d.parkingSpotId != null && d.parkingSpotId !== '') { }}
+            <a class="layui-btn layui-btn-primary layui-btn-xs" lay-event="releaseParking">释放车位</a><br>
+            {{# } }}
+            <a class="layui-btn layui-btn-normal layui-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i> 编辑</a><br>
+            <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="delete"><i class="layui-icon layui-icon-delete"></i> 删除</a>
+        </script>
+
+        <!-- 添加/编辑弹窗 -->
+        <div id="edit" style="display: none; padding: 10px;">
+            <form class="layui-form" id="formData" lay-filter="editForm">
+                <input type="hidden" name="vehicleId">
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">车牌号</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="vehicleNumber" required lay-verify="required" placeholder="请输入车牌号" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">车主ID</label>
+                    <div class="layui-input-block">
+                        <input type="number" name="residentId" required lay-verify="required" placeholder="请输入车主ID" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="vehicleFormSubmit">提交</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 分配车位弹窗 -->
+        <div id="assignParking" style="display: none; padding: 10px;">
+            <form class="layui-form" id="assignForm" lay-filter="assignForm">
+                <input type="hidden" name="vehicleId">
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">停车位ID</label>
+                    <div class="layui-input-block">
+                        <input type="number" name="parkingSpotId" required lay-verify="required" placeholder="请输入停车位ID" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="assignFormSubmit">提交</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="../lib/layui-v2.6.3/layui.js"></script>
+<script>
+    layui.use(['table', 'form', 'layer', 'jquery'], function () {
+
+        const table = layui.table;
+        const form = layui.form;
+        const layer = layui.layer;
+        const $ = layui.jquery;
+
+        // 全局设置ajax请求头
+        $.ajaxSetup({
+            beforeSend: function(xhr) {
+                const data = JSON.parse(localStorage.getItem('user'));
+                if (data && data.token) {
+                    xhr.setRequestHeader('Authorization', 'Bearer ' + data.token);
+                }
+            }
+        });
+
+        let index;
+
+        // 初始化表格
+        table.render({
+            elem: '#visitorTable',
+            url: '/vehicle/queryPage',
+            method: 'get',
+            page: true,
+            parseData: function (res) {
+                return {
+                    code: res.code,
+                    msg: res.message,
+                    count: res.data.total,
+                    data: res.data.list
+                };
+            },
+            response: {
+                statusName: 'code',
+                statusCode: 0,
+                msgName: 'message',
+                countName: 'count',
+                dataName: 'data'
+            },
+            toolbar: '#toolbarDemo',
+            cols: [[
+                { field: 'vehicleId', title: '车辆ID' },
+                { field: 'name', title: '车主姓名' },
+                { field: 'vehicleNumber', title: '车牌号' },
+                { field: 'parkingSpotLocation', title: '停车位位置' },
+                /*{ field: 'parkingSpotStatus', title: '状态', templet: function(d) {
+                        return d.parkingSpotStatus === 1 ? '空闲' : '占用';
+                    }},*/
+                { title: '操作', toolbar: '#tableBar', width: 100, align: 'center' }
+            ]]
+        });
+
+        // 监听工具栏事件
+        table.on('toolbar(visitorTableFilter)', function (obj) {
+            if (obj.event === 'add') {
+                form.val('editForm', {
+                    vehicleId: '',
+                    vehicleNumber: '',
+                    residentId: ''
+                });
+                index = layer.open({
+                    title: '添加车辆信息',
+                    type: 1,
+                    shade: 0.2,
+                    maxmin: true,
+                    shadeClose: true,
+                    content: $('#edit'),
+                    area: ['500px', '300px']
+                });
+            }
+        });
+
+        // 监听行操作
+        table.on('tool(visitorTableFilter)', function (obj) {
+            const data = obj.data;
+
+            if (obj.event === 'edit') {
+                form.val('editForm', data);
+                index = layer.open({
+                    title: '编辑车辆信息',
+                    type: 1,
+                    shade: 0.2,
+                    maxmin: true,
+                    shadeClose: true,
+                    content: $('#edit'),
+                    area: ['500px', '300px']
+                });
+            } else if (obj.event === 'delete') {
+                layer.confirm('确定删除该车辆吗？', function (index) {
+                    $.post('/vehicle/delete', { id: data.vehicleId }, function (res) {
+                        if (res.code === 0) {
+                            layer.msg('删除成功');
+                            table.reload('visitorTable');
+                        } else {
+                            layer.msg('删除失败: ' + res.message);
+                        }
+                    });
+                    layer.close(index);
+                });
+            } else if (obj.event === 'assignParking') {
+                form.val('assignForm', {
+                    vehicleId: data.vehicleId,
+                    parkingSpotId: ''
+                });
+                index = layer.open({
+                    title: '分配停车位',
+                    type: 1,
+                    shade: 0.2,
+                    maxmin: true,
+                    shadeClose: true,
+                    content: $('#assignParking'),
+                    area: ['500px', '250px']
+                });
+            } else if (obj.event === 'releaseParking') {
+                layer.confirm('确定释放该车位吗？', function (index) {
+                    $.post('/parkingSpot/release', {
+                        parkingSpotId: data.parkingSpotId
+                    }, function (res) {
+                        if (res.code === 0) {
+                            layer.msg('释放成功');
+                            table.reload('visitorTable');
+                        } else {
+                            layer.msg('释放失败: ' + res.message);
+                        }
+                    });
+                    layer.close(index);
+                });
+            }
+        });
+
+        // 提交添加/编辑表单
+        form.on('submit(vehicleFormSubmit)', function (data) {
+            var field = data.field;
+            var url = field.vehicleId ? '/vehicle/update' : '/vehicle/add';
+            $.post(url, field, function (res) {
+                if (res.code === 0) {
+                    layer.msg(field.vehicleId ? '更新成功' : '添加成功');
+                    table.reload('visitorTable');
+                    layer.close(index);
+                } else {
+                    layer.msg(res.message || '操作失败');
+                }
+            });
+            return false;
+        });
+
+        // 提交分配车位表单
+        form.on('submit(assignFormSubmit)', function (data) {
+            var field = data.field;
+            $.post('/vehicle/parkingSpot', field, function (res) {
+                if (res.code === 0) {
+                    layer.msg('分配成功');
+                    table.reload('visitorTable');
+                    layer.close(index);
+                } else {
+                    layer.msg(res.message || '分配失败');
+                }
+            });
+            return false;
+        });
+
+        // 查询按钮点击事件
+        form.on('submit(search)', function (data) {
+            table.reload('visitorTable', {
+                where: data.field,
+                page: { curr: 1 }
+            });
+            return false;
+        });
+
+        // 重置按钮点击事件
+        $(document).on('click', '.layui-btn-primary[type="reset"]', function () {
+            $('#searchForm')[0].reset();
+            form.render();
+            table.reload('visitorTable', {
+                where: {},
+                page: { curr: 1 }
+            });
+            return false;
+        });
+    });
+</script>
+</body>
+</html>

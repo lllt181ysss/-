@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.ProductMapper">
+    <resultMap id="ProductResultMap" type="com.cdu.guoxinan.www.smartcom.domian.pojo.Product">
+        <id property="productId" column="product_id" />
+        <result property="name" column="name" />
+        <result property="category" column="category" />
+        <result property="price" column="price" />
+        <result property="stock" column="stock" />
+        <result property="description" column="description" />
+        <result property="imageUrl" column="image_url" />
+        <result property="units" column="units" />
+    </resultMap>
+
+    <select id="findAll" resultMap="ProductResultMap">
+        SELECT * FROM product
+    </select>
+
+    <select id="findById" resultMap="ProductResultMap">
+        SELECT * FROM product WHERE product_id = #{productId}
+    </select>
+
+    <select id="findByCategoryAndName" resultMap="ProductResultMap">
+        SELECT * FROM product
+        <where>
+            <if test="category != null and category != ''">
+                category = #{category}
+            </if>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="queryPage" resultMap="ProductResultMap">
+        SELECT * FROM product
+        <where>
+            <if test="productId != null">
+                product_id = #{productId}
+            </if>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="category != null and category != ''">
+                AND category = #{category}
+            </if>
+        </where>
+        ORDER BY product_id DESC
+    </select>
+    
+    <insert id="insert" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.Product">
+        INSERT INTO product (name, category, price, stock, description, image_url, units)
+        VALUES (#{name}, #{category}, #{price}, #{stock}, #{description}, #{imageUrl}, #{units})
+    </insert>
+
+    <update id="update" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.Product">
+        UPDATE product
+        SET name = #{name},
+            category = #{category},
+            price = #{price},
+            stock = #{stock},
+            description = #{description},
+            image_url = #{imageUrl},
+            units = #{units}
+        WHERE product_id = #{productId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM product WHERE product_id = #{productId}
+    </delete>
+    
+</mapper> 

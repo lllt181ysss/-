@@ -1,0 +1,45 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/smart_community?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowMultiQueries=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 5MB      # 单个文件最大5MB
+      max-request-size: 10MB  # 单次请求最大10MB
+mybatis:
+  #配置 mappers 的xml所在位置   classpath 就是在 resources底下
+  mapper-locations: classpath:mapper/*xml
+  # 实体别名映射配置
+  type-aliases-package: com.cdu.guoxinan.www.smartcom.domian.pojo
+  configuration:
+    # 当数据为null的时候返回null对象
+    return-instance-for-empty-row: true
+    # 执行mybatis操作中打印sql操作到控制台(日志信息)
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰命名的自动转换
+    map-underscore-to-camel-case: true
+logging:
+  level:
+    root: INFO  # 设置根日志级别
+    com.example.myapp: DEBUG  # 设置特定包或类的日志级别
+  file:
+    name: logs/myapp.log  # 指定日志文件的名称和路径
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"  # 控制台输出格式
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"  # 文件输出格式
+ai:
+  url: http://47.111.71.123:11434/api/generate
+  model: qwen:1.8b
+  stream: true
+HomeInfo:
+  title: 大数据分析
+  href: page/statistics.html
+LogoInfo:
+  title: 智慧小区管理系统
+  image: images/logo.png
+  href:

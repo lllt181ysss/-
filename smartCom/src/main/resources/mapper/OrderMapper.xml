@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.OrderMapper">
+    
+    <!-- 插入订单 -->
+    <insert id="insertOrder" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.Order">
+        INSERT INTO `order` (
+            order_id, resident_id, total_amount, status, 
+            order_time, delivery_address, phone_number, remark
+        ) VALUES (
+            #{orderId}, #{residentId}, #{totalAmount}, #{status}, 
+            #{orderTime}, #{deliveryAddress}, #{phoneNumber}, #{remark}
+        )
+    </insert>
+    
+    <!-- 插入订单明细 -->
+    <insert id="insertOrderItem" parameterType="com.cdu.guoxinan.www.smartcom.domian.pojo.OrderItem">
+        INSERT INTO order_item (
+            item_id, order_id, product_id, quantity, price
+        ) VALUES (
+            #{itemId}, #{orderId}, #{productId}, #{quantity}, #{price}
+        )
+    </insert>
+    
+    <!-- 根据用户ID查询订单列表 -->
+    <select id="selectOrdersByUserId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Order">
+        SELECT o.* FROM `order` o
+        INNER JOIN resident r ON o.resident_id = r.resident_id
+        WHERE r.user_id = #{userId}
+        ORDER BY o.order_time DESC
+    </select>
+    
+    <!-- 根据订单ID查询订单明细 -->
+    <select id="selectOrderItemsByOrderId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.OrderItem">
+        SELECT oi.*, p.name as productName
+        FROM order_item oi
+        LEFT JOIN product p ON oi.product_id = p.product_id
+        WHERE oi.order_id = #{orderId}
+    </select>
+    
+    <!-- 根据订单ID查询订单 -->
+    <select id="selectOrderByOrderId" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Order">
+        SELECT * FROM `order`
+        WHERE order_id = #{orderId}
+    </select>
+    
+    <!-- 更新订单状态 -->
+    <update id="updateOrderStatus">
+        UPDATE `order`
+        SET status = #{status}
+        WHERE order_id = #{orderId}
+    </update>
+    
+    <!-- 根据订单ID删除订单明细 -->
+    <delete id="deleteOrderItemsByOrderId">
+        DELETE FROM order_item
+        WHERE order_id = #{orderId}
+    </delete>
+    
+    <!-- 根据订单ID删除订单 -->
+    <delete id="deleteOrderByOrderId">
+        DELETE FROM `order`
+        WHERE order_id = #{orderId}
+    </delete>
+    
+    <!-- 分页查询所有订单（管理端用） -->
+    <select id="selectAllOrdersWithUser" resultType="com.cdu.guoxinan.www.smartcom.domian.pojo.Order">
+        SELECT o.*, r.name as userName
+        FROM `order` o
+        LEFT JOIN resident r ON o.resident_id = r.resident_id
+        <if test="sortField != null and sortField != '' and sortOrder != null and sortOrder != ''">
+            ORDER BY 
+            <choose>
+                <when test="sortField == 'orderTime'">
+                    o.order_time
+                </when>
+                <when test="sortField == 'orderId'">
+                    o.order_id
+                </when>
+                <when test="sortField == 'totalAmount'">
+                    o.total_amount
+                </when>
+                <when test="sortField == 'status'">
+                    o.status
+                </when>
+                <otherwise>
+                    o.order_time
+                </otherwise>
+            </choose>
+            <if test="sortOrder == 'desc'">
+                DESC
+            </if>
+            <if test="sortOrder == 'asc'">
+                ASC
+            </if>
+        </if>
+        <if test="sortField == null or sortField == '' or sortOrder == null or sortOrder == ''">
+            ORDER BY o.order_time DESC
+        </if>
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <!-- 统计所有订单数量 -->
+    <select id="countAllOrders" resultType="int">
+        SELECT COUNT(*) FROM `order`
+    </select>
+    
+</mapper> 

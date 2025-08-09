@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.ComplaintMapper">
+
+    <select id="getAllComplaints" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.ComplaintVO">
+        SELECT c.* ,r.name,r.face_image_url,r.gender,r.id_card,r.phone_number FROM complaint c
+        left join resident r
+                 on c.resident_id = r.resident_id
+        <where>
+            <if test="description != null and description != ''">
+                AND c.description LIKE CONCAT('%', #{description}, '%')
+            </if>
+            <if test="status != null">
+                AND c.status = #{status}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+    <select id="getAllById" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.ComplaintVO">
+SELECT c.* ,r.name,r.face_image_url,r.gender,r.id_card,r.phone_number FROM complaint c
+        left join resident r
+                 on c.resident_id = r.resident_id
+        WHERE c.resident_id = #{residentId}
+    </select>
+
+    <insert id="add">
+        INSERT INTO complaint (description, resident_id, target)
+        VALUES (#{description}, #{residentId}, #{target})
+    </insert>
+
+    <update id="update">
+        UPDATE complaint
+        SET description = #{description},
+            target = #{target},
+            status = #{status},
+            updated_at = NOW()
+        WHERE complaint_id = #{complaintId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM complaint WHERE complaint_id = #{complaintId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace = mapper对应接口的全限定符 -->
+<mapper namespace="com.cdu.guoxinan.www.smartcom.mapper.VehicleMapper">
+    <select id="queryPage" resultType="com.cdu.guoxinan.www.smartcom.domian.vo.VehicleVO">
+        select v.*,
+        r.name,
+        ps.parking_spot_status,
+        ps.parking_spot_location
+        from vehicle v
+        left join resident r on v.resident_id = r.resident_id
+        left join parking_spot ps on v.parking_spot_id = ps.parking_spot_id
+        <where>
+            <if test="vehicleId != null">
+                and v.vehicle_id = #{vehicleId}
+            </if>
+            <if test="vehicleNumber != null">
+                and v.vehicle_number like concat('%',#{vehicleNumber},'%')
+            </if>
+            <if test="name != null">
+                and r.name like concat('%',#{name},'%')
+            </if>
+            <if test="parkingSpotLocation != null and parkingSpotLocation != ''">
+                and ps.parking_spot_location like concat('%',#{parkingSpotLocation},'%')
+            </if>
+            <!--<if test="parkingSpotStatus != null">
+                and ps.parking_spot_status = #{parkingSpotStatus}
+            </if>-->
+            <if test="hasParkingSpot != null">
+                <choose>
+                    <when test="hasParkingSpot == 1">
+                        and v.parking_spot_id is not null
+                    </when>
+                    <when test="hasParkingSpot == 0">
+                        and v.parking_spot_id is null
+                    </when>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+    <insert id="add">
+        insert into vehicle(vehicle_number,resident_id)
+        values(#{vehicleNumber},#{residentId})
+    </insert>
+    <update id="update">
+        update vehicle
+        <set>
+            <if test="vehicleNumber != null">
+                vehicle_number = #{vehicleNumber},
+            </if>
+            <if test="residentId != null">
+                resident_id = #{residentId},
+            </if>
+        </set>
+        where vehicle_id = #{vehicleId}
+    </update>
+    <delete id="delete">
+        delete from vehicle where vehicle_id = #{vehicleId}
+    </delete>
+    <update id="updateParkingSpotStatus">
+        update parking_spot
+        set parking_spot_status = 2
+        where parking_spot_id = #{parkingSpotId} and parking_spot_status = 1
+    </update>
+    <update id="updateParkingSpotId">
+        update vehicle
+        set parking_spot_id = #{parkingSpotId}
+        where vehicle_id = #{vehicleId}
+    </update>
+</mapper>
